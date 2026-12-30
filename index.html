@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wenxuan Xu Stock — 美股走勢與情境研究</title>
+<meta name="description" content="聚焦 SOXL、INTC、ASML、TSLA、AAPL、SNDK、SPCX、NVDA，追蹤美股市場走勢，以 ARGUS 真實資料與可驗證方法研究未來情境。">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="canonical" href="https://stock.wenxuanxu.uk/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('wxs-theme')||'dark'}catch(e){}</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Wenxuan Xu Stock 首頁">
+      <img class="brand-icon" src="assets/apple-touch-icon.png" alt="" width="40" height="40">
+      <span class="brand-text"><span class="brand-name">Wenxuan Xu Stock</span><span class="brand-sub">stock.wenxuanxu.uk</span></span>
+    </a>
+    <nav class="main-nav" aria-label="主要導覽">
+      <a href="#focus">重點觀察</a><a href="#market">全市場</a><a href="#outlook">形勢判斷</a><a href="#method">方法與風險</a>
+    </nav>
+    <div class="header-actions"><a class="control workbench" href="https://www.wenxuanxu.uk/" rel="noopener">BnKnSystem ↗</a><button class="control" id="theme-toggle" type="button" aria-label="切換深淺主題">THEME</button></div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">Personal market observatory</div>
+        <h1>Wenxuan Xu<br>Stock</h1>
+        <p class="hero-intro">聚焦半導體、科技與太空產業，並放眼整體美股市場。以真實行情、可解釋指標與歷史證據，整理當下走勢及未來情境。</p>
+        <div class="hero-actions"><a class="btn btn-solid" href="#focus">進入重點觀察</a><a class="btn" href="#outlook">閱讀形勢判斷</a></div>
+        <div class="hero-links"><a href="https://www.wenxuanxu.uk/BnKnArgus/">ARGUS 系統</a><a href="https://www.wenxuanxu.uk/BnKnResearch/">研究檔案</a><a href="https://www.wenxuanxu.uk/BnKnPredictions/">預測問責</a></div>
+      </div>
+      <aside class="market-plaque" aria-label="SPY 市場基準">
+        <div class="plaque-top"><span>MARKET BASELINE / SPY</span><span id="spy-asof">—</span></div>
+        <div class="plaque-symbol">US Equities</div><div class="plaque-price" id="spy-price">—</div><div class="plaque-change" id="spy-change">等待資料</div>
+        <svg class="chart" id="spy-chart" viewBox="0 0 360 140" role="img" aria-label="SPY 六個月走勢"></svg>
+        <div class="plaque-foot"><span>6 MONTHS · DAILY</span><span id="spy-source">ARGUS DATA</span></div>
+      </aside>
+    </div>
+  </section>
+  <div class="container"><div class="console" aria-live="polite"><span>WXS // MARKET CONSOLE</span><span id="data-state" class="live">● CONNECTING</span><span><b>8</b> FOCUS</span><span><b id="universe-count">—</b> UNIVERSE</span><span><b id="coverage-count">—</b> COVERAGE</span><span class="spacer"></span><span id="generated-at">—</span></div><div id="data-notice" class="data-notice" hidden></div></div>
+
+  <section class="section" id="focus"><div class="container">
+    <div class="section-head"><h2 class="section-title"><span class="num">01</span>重點觀察</h2><p class="section-note">八支指定標的。點選卡片可切換詳細走勢；所有數值均來自 ARGUS 發布快照。</p></div>
+    <div id="focus-grid" class="stock-grid"><div class="empty-state">正在載入重點股票…</div></div>
+    <article id="focus-detail" class="focus-detail" hidden>
+      <div class="detail-head"><div><div class="eyebrow" id="detail-exchange">DAILY / ADJUSTED</div><h3 id="detail-title">—</h3><p id="detail-name" class="detail-name">—</p></div><div class="detail-quote"><strong id="detail-price">—</strong><span id="detail-change">—</span></div></div>
+      <div class="detail-toolbar"><div class="segmented" id="range-controls" aria-label="圖表週期"><button data-range="22">1M</button><button data-range="63">3M</button><button data-range="126" class="active">6M</button><button data-range="252">1Y</button><button data-range="0">全部</button></div><label class="compare-toggle"><input id="compare-spy" type="checkbox"> 與 SPY 比較（同期歸一化）</label></div>
+      <div class="detail-chart-wrap"><svg class="chart detail-chart" id="detail-chart" viewBox="0 0 1000 360" role="img" aria-label="重點股票詳細走勢"></svg><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
+      <div id="detail-metrics" class="detail-metrics"></div><div id="detail-caption" class="detail-caption"></div>
+    </article>
+  </div></section>
+
+  <section class="section" id="market"><div class="container">
+    <div class="section-head"><h2 class="section-title"><span class="num">02</span>美股市場</h2><p class="section-note">搜尋代碼或名稱，依漲跌、成交量與趨勢排序。迷你圖使用各標的最近交易日收盤序列。</p></div>
+    <div class="market-toolbar"><label class="search-box"><span>SEARCH</span><input id="market-search" type="search" placeholder="輸入代碼或公司名稱…" autocomplete="off"></label><div class="market-filters" id="market-filters"><button class="active" data-filter="all">全部</button><button data-filter="gainers">上漲</button><button data-filter="losers">下跌</button><button data-filter="uptrend">上升結構</button><button data-filter="downtrend">下降結構</button></div></div>
+    <div class="table-meta"><span id="market-result-count">—</span><span id="market-coverage-note">—</span></div>
+    <div class="table-scroll"><table class="market-table"><thead><tr><th><button data-sort="symbol">代碼 / 名稱</button></th><th>近 60 日走勢</th><th><button data-sort="close">收盤</button></th><th><button data-sort="change_1d">1D</button></th><th><button data-sort="change_20d">20D</button></th><th><button data-sort="avg_volume_20">均量 20D</button></th><th><button data-sort="trend">結構</button></th><th>資料日</th></tr></thead><tbody id="market-body"></tbody></table></div>
+    <div id="market-empty" class="empty-state" hidden>沒有符合條件的標的。</div>
+    <div class="pagination"><button id="page-prev" class="control">← 上一頁</button><span id="page-label">—</span><button id="page-next" class="control">下一頁 →</button></div>
+  </div></section>
+
+  <section class="section" id="outlook"><div class="container">
+    <div class="section-head"><h2 class="section-title"><span class="num">03</span>未來形勢判斷</h2><p class="section-note">不是確定預言。僅展示有樣本支持的情境分布，並保存版本供到期驗證。</p></div>
+    <div class="outlook-toolbar"><span class="eyebrow">FORECAST HORIZON</span><div class="segmented" id="outlook-horizons"><button class="active" data-horizon="20">20 交易日</button><button data-horizon="60">60 交易日</button></div></div>
+    <div id="outlook-summary" class="outlook-summary"><div class="empty-state">正在載入 ARGUS 情境研究…</div></div>
+    <div id="outlook-grid" class="outlook-grid"></div>
+  </div></section>
+
+  <section class="section" id="method"><div class="container">
+    <div class="section-head"><h2 class="section-title"><span class="num">04</span>方法與風險</h2><p class="section-note">資料、方法、狀態都可追溯。閱讀方向之前，先理解它何時可能失效。</p></div>
+    <div class="method-grid"><article class="method-card"><span class="method-num">DATA / 01</span><h3>真實資料與時間戳</h3><p>行情與公司行為分層保存；異常、延遲、缺漏與實際市場覆蓋直接標記。</p></article><article class="method-card"><span class="method-num">MODEL / 02</span><h3>可解釋的大數據分析</h3><p>趨勢、波動、相對強弱與歷史類比並行，附樣本數、分位區間及方法版本。</p></article><article class="method-card"><span class="method-num">RISK / 03</span><h3>研究用途，不承諾收益</h3><p>情境判斷不是確定預言，亦不構成個人化投資建議；過去表現不代表未來。</p></article></div>
+    <div class="method-details"><details><summary>如何解讀未來情境？</summary><p>系統在目前標的及可用的市場歷史中尋找相似趨勢與波動狀態，統計其後 20／60 個交易日的實際結果。畫面呈現的是歷史條件分布，不是保證，也不應單獨作為交易依據。</p></details><details><summary>為什麼有些標的顯示「暫無結論」？</summary><p>上市歷史太短、有效類比樣本不足、資料中斷或樣本外驗證未通過時，系統會拒絕輸出方向性結論。缺少判斷比填入虛構判斷更有價值。</p></details><details><summary>與 ARGUS 預測問責有何關係？</summary><p>ARGUS 的正式預測採 append-only 保存並在到期後評估。Stock 的市場快照與情境研究保留生成時間及方法版本；兩者都不覆寫歷史來美化結果。</p></details></div>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="#top"><img class="brand-icon" src="assets/apple-touch-icon.png" alt=""><span class="brand-text"><span class="brand-name">Wenxuan Xu Stock</span><span class="brand-sub">Evidence before narrative.</span></span></a></div><div><strong>工作台</strong><a href="https://www.wenxuanxu.uk/">WenxuanXu.uk</a><a href="https://control.wenxuanxu.uk/">BnKnControl</a><a href="https://www.wenxuanxu.uk/BnKnArgus/">ARGUS</a></div><div><strong>研究</strong><a href="https://www.wenxuanxu.uk/BnKnResearch/">Research</a><a href="https://www.wenxuanxu.uk/BnKnPredictions/">Predictions</a><a href="https://www.wenxuanxu.uk/BnKnModels/">Models</a></div></div><div class="container footer-bottom"><span>© 2026 Wenxuan Xu</span><span>DATA VIA ARGUS · STATIC SITE ON GITHUB PAGES</span></div></footer>
+</body>
+</html>
